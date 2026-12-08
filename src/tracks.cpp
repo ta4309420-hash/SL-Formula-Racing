@@ -1,3 +1,4 @@
+#include "raymath.h"
 #include "tracks.hpp"
 #include <cmath>
 #include <algorithm>
