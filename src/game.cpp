@@ -1,5 +1,6 @@
-#include "game.hpp"
+#include "raylib.h"
 #include "raymath.h"
+#include "game.hpp"
 #include <cmath>
 #include <algorithm>
 #include "rlgl.h"

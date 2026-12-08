@@ -1,5 +1,6 @@
-#include "ai.hpp"
+#include "raylib.h"
 #include "raymath.h"
+#include "ai.hpp"
 #include <cmath>
 #include <algorithm>
 

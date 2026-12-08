@@ -1,5 +1,6 @@
-#include "tracks.hpp"
+#include "raylib.h"
 #include "raymath.h"
+#include "tracks.hpp"
 #include <cmath>
 #include <algorithm>
 
