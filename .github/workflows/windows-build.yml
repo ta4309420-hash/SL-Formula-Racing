@@ -19,8 +19,28 @@ jobs:
       - name: Build game
         run: cmake --build build --config Release
 
+      - name: Find and prepare EXE
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path "build" -Recurse -File -Filter "*.exe"
+
+          if (-not $files) {
+            Write-Host "EXE was not found. Build directory contents:"
+            Get-ChildItem -Path "build" -Recurse -File |
+              Select-Object -ExpandProperty FullName
+            throw "No EXE file was produced."
+          }
+
+          New-Item -ItemType Directory -Force -Path "dist"
+
+          foreach ($file in $files) {
+            Copy-Item $file.FullName -Destination "dist"
+            Write-Host "Found EXE: $($file.Name)"
+          }
+
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: SL-Formula-Racing-Windows
-          path: build/Release/*.exe
+          path: dist/*.exe
+          if-no-files-found: error
