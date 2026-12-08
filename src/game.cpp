@@ -1,3 +1,4 @@
+#include "raymath.h"
 #include "game.hpp"
 #include <cmath>
 #include <algorithm>
