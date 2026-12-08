@@ -1,5 +1,6 @@
 #pragma once
 #include "raylib.h"
+#include "raymath.h"
 
 struct CarPhysics {
     Vector3 position{0, 0.55f, 0};
