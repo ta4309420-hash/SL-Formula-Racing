@@ -160,7 +160,7 @@ void Game::DrawTrack(){
     if(texturesReady){
         DrawTexturePro(grassTexture,{0,0,(float)grassTexture.width,(float)grassTexture.height},
                        {0,0,600,600},{300,300},0,WHITE);
-    } else DrawPlane({0,-0.15f,0},{600,1,600},{42,112,58,255});
+    } else DrawPlane({0,-0.15f,0},{600,600},{42,112,58,255});
     int segments=quality==0?100:(quality==1?160:(quality==2?230:300));
     for(int i=0;i<segments;i++){
         float t=i/(float)segments; Vector3 a=TrackPoint(tr,t),b=TrackPoint(tr,(i+1)/(float)segments);
